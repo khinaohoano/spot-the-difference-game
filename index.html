@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spot the Difference</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Spot the Difference</h1>
+    <div class="stats">
+      <div class="stat"><span class="label">Level</span><span class="value" id="level">1 / 1</span></div>
+      <div class="stat"><span class="label">Found</span><span class="value" id="found">0 / 5</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="timer">0:00</span></div>
+      <div class="stat"><span class="label">Score</span><span class="value" id="score">0</span></div>
+    </div>
+  </header>
+
+  <p class="level-name" id="level-name"></p>
+
+  <main class="boards">
+    <div class="board" id="board-left">
+      <canvas id="canvas-left" aria-label="Original scene"></canvas>
+    </div>
+    <div class="board" id="board-right">
+      <canvas id="canvas-right" aria-label="Changed scene"></canvas>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button type="button" id="hint-btn">Hint (−50 points)</button>
+    <button type="button" id="next-btn" class="primary" hidden>Next level →</button>
+  </div>
+  <p class="message" id="message" aria-live="polite">Find the 5 differences. Click on them in either picture.</p>
+
+  <script src="scene.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
