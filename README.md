@@ -1,13 +1,26 @@
 # Spot the Difference
 
+[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/khinaohoano/spot-the-difference-game/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/khinaohoano/spot-the-difference-game/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+
+Entered on [make.fun](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400).
+
 A small, original spot-the-difference game that runs fully offline in a desktop
 browser. Every scene (houses, trees, boats, ducks, stars and more) is drawn on a
 `<canvas>` from code. There are no images, fonts, libraries or network requests.
 
 ## Play
 
-Open `index.html` in a browser. Double-clicking it works, because the game runs
-from a `file://` URL and needs no server.
+Requires Node.js 22 or later. Nothing needs to be installed.
+
+```sh
+node serve.ts
+```
+
+Then open http://localhost:8080 to play. (`serve.ts` serves the `game/` folder;
+you can also double-click `game/index.html`, since the game runs from a
+`file://` URL too.)
 
 - Each level shows two pictures side by side, stacked on narrow windows. They are
   identical except for **exactly 5 differences**: something recoloured, removed,
@@ -33,7 +46,7 @@ Requires Node.js 22 or later. Nothing needs to be installed.
 node test.mjs
 ```
 
-The tests load `scene.js` the same way the browser does. They render both
+The tests load `game/scene.js` the same way the browser does. They render both
 scenes of every level with a tiny software rasterizer in `test.mjs` and check:
 
 - there are at least 3 levels, and every level has exactly 5 differences;
@@ -48,13 +61,23 @@ scenes of every level with a tiny software rasterizer in `test.mjs` and check:
 
 ## Files
 
-| File         | Purpose |
-|--------------|---------|
-| `index.html` | Markup: HUD, the two canvases and the buttons |
-| `style.css`  | Layout, side-by-side or stacked boards, and the miss/flash animations |
-| `scene.js`   | Seeded scene generator, difference generator, renderer and hit test (`window.SceneGen`) |
-| `game.js`    | Game logic: clicks, timer, score, hints and level flow |
-| `test.mjs`   | Node test suite (`node test.mjs`) |
+| File                     | Purpose |
+|--------------------------|---------|
+| `game/index.html`        | Markup: HUD, the two canvases and the buttons |
+| `game/style.css`         | Layout, side-by-side or stacked boards, and the miss/flash animations |
+| `game/scene.js`          | Seeded scene generator, difference generator, renderer and hit test (`window.SceneGen`) |
+| `game/game.js`           | Game logic: clicks, timer, score, hints and level flow |
+| `test.mjs`               | Node test suite (`node test.mjs`) |
+| `serve.ts`               | Local static server for `game/` (`node serve.ts`, port 8080) |
+| `main.ts`                | Packages the entry: copies `game/` and `screenshots/` and writes `dossier.json` |
+| `vendor/makefun-game.ts` | Vendored make.fun kit used by `main.ts` |
+| `screenshots/`           | PNG/JPEG screenshots for the submission (first by name is the cover) |
+
+To build the submission output locally:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
 ## How the generator works
 

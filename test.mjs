@@ -1,6 +1,6 @@
 // test.mjs - run with `node test.mjs` (Node 22+, no dependencies).
 //
-// Loads scene.js exactly as the browser does (as a classic script), renders the
+// Loads game/scene.js exactly as the browser does (as a classic script), renders the
 // scenes with a tiny software rasterizer that implements the few canvas calls
 // scene.js uses, and checks that:
 //   * every level has exactly 5 differences,
@@ -11,7 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const here = (name) => new URL(name, import.meta.url);
+// The game's files live in game/ (the folder a browser opens); this suite stays at the root.
+const here = (name) => new URL(`game/${name}`, import.meta.url);
 
 // --- load scene.js the way a <script> tag would --------------------------------
 const sandbox = {};
